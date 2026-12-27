@@ -19,9 +19,7 @@ export function Home() {
   return (
     <>
       <HueStrip row={3} />
-      <h1 className="wordmark">
-        Color Me <span className="brain">Think</span>
-      </h1>
+      <h1 className="wordmark">Swatch Party</h1>
       <p>A color guessing game for 4 to 8 people. Start a voice call together, then open a room.</p>
       <section>
         <h2>Join a room</h2>
