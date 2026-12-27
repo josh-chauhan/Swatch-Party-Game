@@ -1,0 +1,23 @@
+# Installed or generated
+node_modules
+dist
+.wrangler
+worker-configuration.d.ts
+*.log
+*.tsbuildinfo
+
+# Secrets
+.env*
+.dev.vars*
+*.pem
+*.key
+
+# Personal to one computer
+.DS_Store
+.claude
+
+# The original game's rulebook: copyrighted, and its metadata names a person
+*.pdf
+
+# Kept on this computer only
+tests
