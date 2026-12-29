@@ -1,19 +1,8 @@
-# Implementation plan
+# Swatch Party Architecture
 
 Architecture and principles come from the project skill: a pure TypeScript rules engine, one Cloudflare Durable
 Object per room, D1 for finished matches, React for the shared display and phone controller.
 
-Section letters refer to [RULES_OPEN_QUESTIONS.md](RULES_OPEN_QUESTIONS.md).
-
-| Milestone | Delivers | Waiting on |
-|---|---|---|
-| 1. Rules foundation (done) | Turn order, scoring, round rotation, game end, tie handling, all unit tested | - |
-| 2. Local rooms (done) | Worker, Durable Object, room codes, sessions, 4 to 8 player lobby with its screens, public and private views, reconnection, command deduplication | - |
-| 3. Playable round (done) | Board, cards, and a full round on phone and desktop, two-cue and early-pass paths | - |
-| 4. Complete match (done) | Full rotation and standings on screen | - |
-| 5. Resilience | Skipping players who drop out (done), D1 history | - |
-| 6. Experience | Shared TV display if wanted, onboarding, sound, rematch | - |
-| 7. Launch | Deploy, monitoring, 50 and 100 player load tests, request rate limits | - |
 
 ## Running it
 
@@ -55,11 +44,3 @@ stateDiagram-v2
   SECOND_GUESSES --> FINISHED: all placed, last round
 ```
 
-## Differences from the skill's design
-
-- `SETUP`, `NEXT_ROUND` and `TIEBREAKER` phases are gone: the first two never waited for anyone, and the PDF has no
-  tiebreaker rounds.
-- There are no clue text, clue validation, timers or player-count settings; see the owner decisions.
-- Secrets are held beside the public state, so a public view cannot include the target by accident.
-- The frame is not stored: a guess scores 3, 2, 1 or 0 by its distance from the target in cells.
-- The server shuffles the deck and passes it in, and handles `commandId` deduplication before calling the engine.
